@@ -2,8 +2,8 @@
 ### From Source Ingestion to Downstream Reporting Transparency
 
 **`License: Apache 2.0`** &nbsp;•&nbsp; **`Stack: dbt | BigQuery | Power BI`** &nbsp;•&nbsp; **`Domain: Healthcare ETL & HIPAA Governance`**
-[![DOI](https://zenodo.org)](https://doi.org)
-[![ORCID](https://shields.io)](https://orcid.org)
+[![DOI](https://zenodo.org/badge/github/1484297173.svg)](https://doi.org/10.5281/zenodo.24875288)
+[![ORCID](https://shields.io)][(https://orcid.org/0009-0001-6383-2328)](https://orcid.org/0009-0001-6383-2328)
 
 An **Active Metadata Control Plane** for HIPAA-compliant automated ingestion that balances **zero-downtime schema evolution** with strict **PHI privacy protection** and **clinical/billing data integrity**.
 
@@ -70,6 +70,24 @@ Validated against a multi-anomaly synthetic healthcare lab batch (`raw_patient_l
 * **Authorship & AI Assistance:** The core research problem, hybrid risk-tiered governance model (selective auto-healing vs. human-in-the-loop quarantine), and Mosaic PHI risk-scoring concept were conceived by the author. Generative AI tools were used to assist in drafting and structuring the `dbt` SQL models, Jinja split-stream logic, and documentation; all generated code and validation benchmarks were reviewed, tested, and verified by the author.
 
 ---
+## 📖 How to Cite
+
+If you use or extend this governance framework in your research or healthcare data pipelines, please cite it as:
+
+```bibtex
+@software{mohandass_2026_24875288,
+  author       = {Mohandass, Sakthi Priyadarshini},
+  title        = {{Policy-Driven, Risk-Tiered AI Governance for Self-Healing Healthcare ETL Pipelines}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.24875288},
+  url          = {https://doi.org}
+}
+
+
+---
 ## 📂 Repository Structure
 
 ```text
@@ -92,19 +110,4 @@ Validated against a multi-anomaly synthetic healthcare lab batch (`raw_patient_l
     └── risk_score_lineage.png               # End-to-end dbt lineage graph
 
 ---
-## 📖 How to Cite
-
-If you use or extend this governance framework in your research or healthcare data pipelines, please cite it as:
-
-```bibtex
-@software{mohandass_2026_24875288,
-  author       = {Mohandass, Sakthi Priyadarshini},
-  title        = {{Policy-Driven, Risk-Tiered AI Governance for Self-Healing Healthcare ETL Pipelines}},
-  month        = dec,
-  year         = 2026,
-  publisher    = {Zenodo},
-  version      = {v1.0.0},
-  doi          = {10.5281/zenodo.24875288},
-  url          = {https://doi.org}
-}
 
