@@ -66,24 +66,6 @@ Validated against a multi-anomaly synthetic healthcare lab batch (`raw_patient_l
 ![dbt Lineage Graph](assets/risk_score_lineage.png)
 
 ---
-
-## 📖 How to Cite
-
-If you use or extend this governance framework in your research or healthcare data pipelines, please cite it as:
-
-```bibtex
-@software{mohandass_2026_24875288,
-  author       = {Mohandass, Sakthi Priyadarshini},
-  title        = {{Policy-Driven, Risk-Tiered AI Governance for Self-Healing Healthcare ETL Pipelines}},
-  month        = dec,
-  year         = 2026,
-  publisher    = {Zenodo},
-  version      = {v1.0.0},
-  doi          = {10.5281/zenodo.24875288},
-  url          = {https://doi.org}
-}
-
----
 ## 🔬 Research Scope & Methodology Disclosure
 
 * **Proof-of-Concept Scope:** This initial release (`v1.0.0`) is an early-stage architectural prototype validated against synthetic healthcare laboratory feeds (`Batch B001` and `Batch B002`). It serves as a reproducible research baseline rather than a production-certified clinical deployment. Comprehensive threshold sensitivity analysis ($\tau$), real-world HL7 FHIR/X12 stress testing, and formal empirical evaluations are planned as part of upcoming research.
