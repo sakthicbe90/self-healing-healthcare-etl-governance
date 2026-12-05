@@ -1,9 +1,7 @@
 # 🛡️ Policy-Driven, Risk-Tiered AI Governance for Self-Healing Healthcare ETL Pipelines
 ### From Source Ingestion to Downstream Reporting Transparency
 
-[![License](https://shields.io)](https://opensource.org)
-[![Stack](https://shields.io)](#4-step-governance-solution)
-[![Domain](https://shields.io)](#problem-statement)
+**`License: Apache 2.0`** &nbsp;•&nbsp; **`Stack: dbt | BigQuery | Power BI`** &nbsp;•&nbsp; **`Domain: Healthcare ETL & HIPAA Governance`**
 
 An **Active Metadata Control Plane** for HIPAA-compliant automated ingestion that balances **zero-downtime schema evolution** with strict **PHI privacy protection** and **clinical/billing data integrity**.
 
