@@ -38,12 +38,12 @@ While modern AI agents can auto-heal schema drift, unchecked autonomous fixes in
 
 Every intercepted schema or semantic mutation is quantified using a weighted regulatory, privacy, and downstream lineage blast-radius model:
 
-\[R = 0.6 \times (W_{\text{regulatory}} + P_{\text{mosaic}}) + 0.4 \times S_{\text{lineage}}\]
+$$R = 0.6 \times (W_{\text{regulatory}} + P_{\text{mosaic}}) + 0.4 \times S_{\text{lineage}}$$
 
-* **\(W_{\text{regulatory}}\)**: Base HIPAA Safe Harbor or clinical/billing integrity risk weight (`5` to `90`).
-* **\(P_{\text{mosaic}}\)**: Composite re-identification penalty (`+40`) triggered when a geographic quasi-identifier (`%zip%`, `%postal%`) joins a staging table already containing \(\ge 2\) demographic quasi-identifiers (`birth_year`, `gender`).
-* **\(S_{\text{lineage}}\)**: Downstream BI KPI blast-radius criticality score (`10` to `95`).
-* **Configurable Guardrail Threshold (\(\tau = 50.0\))**: Events with \(R < 50.0\) execute **`TIER_1_AUTO_HEAL`**; events with \(R \ge 50.0\) trigger **`TIER_2_QUARANTINE`**.
+* **$W_{\text{regulatory}}$**: Base HIPAA Safe Harbor or clinical/billing integrity risk weight (`5` to `90`).
+* **$P_{\text{mosaic}}$**: Composite re-identification penalty (`+40`) triggered when a geographic quasi-identifier (`%zip%`, `%postal%`) joins a staging table already containing $\ge 2$ demographic quasi-identifiers (`birth_year`, `gender`).
+* **$S_{\text{lineage}}$**: Downstream BI KPI blast-radius criticality score (`10` to `95`).
+* **Configurable Guardrail Threshold ($\tau = 50.0$)**: Events with $R < 50.0$ execute **`TIER_1_AUTO_HEAL`**; events with $R \ge 50.0$ trigger **`TIER_2_QUARANTINE`**.
 
 ---
 
