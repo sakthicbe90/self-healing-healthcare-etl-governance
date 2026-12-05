@@ -1,0 +1,6 @@
+batch_id,patient_id,birth_year,gender,lab_code,lab_name,lab_value,lab_unit,ingestion_ts
+B001,P1001,1978,F,2345-7,Glucose,95.0,mg/dL,2026-12-01 08:00:00
+B001,P1002,1965,M,2345-7,Glucose,142.0,mg/dL,2026-12-01 08:00:00
+B001,P1003,1990,F,2345-7,Glucose,88.0,mg/dL,2026-12-01 08:00:00
+B001,P1004,1952,M,2345-7,Glucose,185.0,mg/dL,2026-12-01 08:00:00
+B001,P1005,1984,F,2345-7,Glucose,101.0,mg/dL,2026-12-01 08:00:00

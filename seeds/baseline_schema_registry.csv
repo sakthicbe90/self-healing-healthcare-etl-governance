@@ -1,0 +1,10 @@
+table_name,column_name,expected_data_type,expected_unit,is_approved_baseline
+raw_patient_labs_drifted,batch_id,STRING,NONE,true
+raw_patient_labs_drifted,patient_id,STRING,NONE,true
+raw_patient_labs_drifted,birth_year,INT64,NONE,true
+raw_patient_labs_drifted,gender,STRING,NONE,true
+raw_patient_labs_drifted,lab_code,STRING,NONE,true
+raw_patient_labs_drifted,lab_name,STRING,NONE,true
+raw_patient_labs_drifted,lab_value,FLOAT64,NONE,true
+raw_patient_labs_drifted,lab_unit,STRING,mg/dL,true
+raw_patient_labs_drifted,ingestion_ts,TIMESTAMP,NONE,true

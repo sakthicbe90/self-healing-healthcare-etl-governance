@@ -1,0 +1,6 @@
+batch_id,patient_id,birth_year,gender,lab_code,lab_name,lab_value,lab_unit,ingestion_ts,preferred_language,patient_zip5
+B002,P1006,1981,M,2345-7,Glucose,98.0,mg/dL,2026-12-02 08:00:00,English,77701
+B002,P1007,1970,F,2345-7,Glucose,11.2,mmol/L,2026-12-02 08:00:00,Spanish,77702
+B002,P1008,1995,M,2345-7,Glucose,91.0,mg/dL,2026-12-02 08:00:00,English,77701
+B002,P1009,1960,F,2345-7,Glucose,160.0,mg/dL,2026-12-02 08:00:00,Vietnamese,77705
+B002,P1010,1988,M,2345-7,Glucose,6.1,mmol/L,2026-12-02 08:00:00,English,77702

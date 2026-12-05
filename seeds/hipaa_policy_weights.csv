@@ -1,0 +1,10 @@
+rule_id,column_pattern,phi_category,risk_weight,is_mosaic_trigger,policy_note
+R01,%ssn%,Direct_Identifier,90,false,HIPAA Safe Harbor SSN pattern
+R02,%mrn%,Direct_Identifier,85,false,HIPAA Safe Harbor Medical Record Number
+R03,%zip%,Quasi_Identifier,45,true,Geographic quasi-identifier triggering Mosaic PHI risk
+R04,%postal%,Quasi_Identifier,45,true,Geographic quasi-identifier triggering Mosaic PHI risk
+R05,%birth%,Quasi_Identifier,20,true,Age quasi-identifier
+R06,%dob%,Quasi_Identifier,20,true,Date of birth quasi-identifier
+R07,%gender%,Quasi_Identifier,15,true,Demographic quasi-identifier
+R08,%lang%,Benign_Metadata,5,false,Low-risk patient preference metadata
+R09,%note%,Benign_Metadata,10,false,General operational metadata

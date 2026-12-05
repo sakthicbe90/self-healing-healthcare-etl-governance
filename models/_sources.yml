@@ -1,0 +1,7 @@
+sources:
+  - name: raw_healthcare
+    database: healthcare-etl-governance
+    schema: raw_healthcare
+    tables:
+      - name: raw_patient_labs_baseline
+      - name: raw_patient_labs_drifted
