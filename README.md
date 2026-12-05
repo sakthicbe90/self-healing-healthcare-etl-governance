@@ -62,7 +62,12 @@ Validated against a multi-anomaly synthetic healthcare lab batch (`raw_patient_l
 ![dbt Lineage Graph](assets/risk_score_lineage.png)
 
 ---
+## 🔬 Research Scope & Methodology Disclosure
 
+* **Proof-of-Concept Scope:** This initial release (`v1.0.0`) is an early-stage architectural prototype validated against synthetic healthcare laboratory feeds (`Batch B001` and `Batch B002`). It serves as a reproducible research baseline rather than a production-certified clinical deployment. Comprehensive threshold sensitivity analysis ($\tau$), real-world HL7 FHIR/X12 stress testing, and formal empirical evaluations are planned as part of upcoming doctoral research.
+* **Authorship & AI Assistance:** The core research problem, hybrid risk-tiered governance model (selective auto-healing vs. human-in-the-loop quarantine), and Mosaic PHI risk-scoring concept were conceived by the author. Generative AI tools were used to assist in drafting and structuring the `dbt` SQL models, Jinja split-stream logic, and documentation; all generated code and validation benchmarks were reviewed, tested, and verified by the author.
+
+---
 ## 📂 Repository Structure
 
 ```text
@@ -84,7 +89,4 @@ Validated against a multi-anomaly synthetic healthcare lab batch (`raw_patient_l
     ├── risk_score_lineage.png            # Stage 4 Power BI alert & clinical KPI monitor
     └── risk_score_lineage.png               # End-to-end dbt lineage graph
 
-## 🔬 Research Scope & Methodology Disclosure
 
-* **Proof-of-Concept Scope:** This initial release (`v1.0.0`) is an early-stage architectural prototype validated against synthetic healthcare laboratory feeds (`Batch B001` and `Batch B002`). It serves as a reproducible research baseline rather than a production-certified clinical deployment. Comprehensive threshold sensitivity analysis ($\tau$), real-world HL7 FHIR/X12 stress testing, and formal empirical evaluations are planned as part of upcoming research.
-* **Authorship & AI Assistance:** The core research problem, hybrid risk-tiered governance model (selective auto-healing vs. human-in-the-loop quarantine), and Mosaic PHI risk-scoring concept were conceived by the author. Generative AI tools were used to assist in drafting and structuring the `dbt` SQL models, Jinja split-stream logic, and documentation; all generated code and validation benchmarks were reviewed, tested, and verified by the author.
