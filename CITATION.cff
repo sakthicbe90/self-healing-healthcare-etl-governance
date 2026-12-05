@@ -7,6 +7,7 @@ authors:
     orcid: "https://orcid.org/0009-0001-6383-2328"
 date-released: 2026-12-04
 version: "1.0.0"
+doi: 10.5281/zenodo.24875288
 license: "Apache-2.0"
 repository-code: "https://github.com/sakthicbe90/self-healing-healthcare-etl-governance"
 keywords:
