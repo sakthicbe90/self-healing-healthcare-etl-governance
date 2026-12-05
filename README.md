@@ -3,7 +3,7 @@
 
 **`License: Apache 2.0`** &nbsp;•&nbsp; **`Stack: dbt | BigQuery | Power BI`** &nbsp;•&nbsp; **`Domain: Healthcare ETL & HIPAA Governance`**
 [![DOI](https://zenodo.org/badge/github/1484297173.svg)](https://doi.org/10.5281/zenodo.24875288)
-[![ORCID](https://shields.io)][(https://orcid.org/0009-0001-6383-2328)](https://orcid.org/0009-0001-6383-2328)
+[![ORCID]https://orcid.org/0009-0001-6383-2328]
 
 An **Active Metadata Control Plane** for HIPAA-compliant automated ingestion that balances **zero-downtime schema evolution** with strict **PHI privacy protection** and **clinical/billing data integrity**.
 
