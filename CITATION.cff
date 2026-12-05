@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or extend this architecture in your research or healthcare data pipelines, please cite it using the metadata below."
+title: "Policy-Driven, Risk-Tiered AI Governance for Self-Healing Healthcare ETL Pipelines"
+authors:
+  - family-names: Mohandass
+    given-names: Sakthi Priyadarshini
+date-released: 2026-12-04
+version: "1.0.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/sakthicbe90/self-healing-healthcare-etl-governance"
+keywords:
+  - "healthcare data governance"
+  - "HIPAA compliance"
+  - "self-healing ETL"
+  - "Mosaic PHI"
+  - "dbt"
+  - "active metadata control plane"
