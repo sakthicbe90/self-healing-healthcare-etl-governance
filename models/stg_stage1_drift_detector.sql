@@ -18,19 +18,21 @@ baseline_registry as (
 schema_drift_events as (
     select
         'SCHEMA_DRIFT' as drift_category,
-        i.column_name,
+        coalesce(i.column_name, b.column_name) as column_name,
         coalesce(b.expected_data_type, 'UNEXPECTED_NEW_COLUMN') as expected_spec,
-        i.actual_data_type as observed_spec,
+        coalesce(i.actual_data_type, 'MISSING_DROPPED_COLUMN') as observed_spec,
         case
             when b.column_name is null then 'New unapproved column injected by vendor'
+            when i.column_name is null then 'Required baseline column dropped by vendor'
             when b.expected_data_type != i.actual_data_type then 'Data type mutation detected'
             else 'COMPLIANT'
         end as drift_description,
         0 as affected_row_count
     from incoming_columns i
-    left join baseline_registry b
+    full outer join baseline_registry b
         on lower(i.column_name) = lower(b.column_name)
     where b.column_name is null
+       or i.column_name is null
        or b.expected_data_type != i.actual_data_type
 ),
 
