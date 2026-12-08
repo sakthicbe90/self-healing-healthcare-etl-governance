@@ -21,7 +21,7 @@ While modern AI agents can auto-heal schema drift, unchecked autonomous fixes in
 
 ## 🏗️ System Architecture
 
-![Policy-Driven, Risk-Tiered AI Governance for Self-Healing Healthcare ETL Pipelines](assets/architecture_diagram.png)
+![Policy-Driven, Risk-Tiered AI Governance for Self-Healing Healthcare ETL Pipelines](assets/architecture_diagram?v=2.png)
 
 ---
 
