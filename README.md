@@ -120,9 +120,6 @@ To handle obfuscated vendor schemas and longitudinal privacy risks that static S
    *dbt reads the AI-updated risk weights to auto-heal low-risk columns (`preferred_language`, $R = 7.0$) into Production while quarantining high-risk drift (`mmol/L`, $R = 74.0$ and `patient_zip5`, $R = 55.0$).*
 
 ---
-
-## 📂 Repository Structure
-
 ## 📂 Repository Structure
 
 ```text
