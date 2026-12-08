@@ -1,10 +1,13 @@
 rule_id,column_pattern,phi_category,risk_weight,is_mosaic_trigger,policy_note
-R01,%ssn%,Direct_Identifier,90,false,HIPAA Safe Harbor SSN pattern
-R02,%mrn%,Direct_Identifier,85,false,HIPAA Safe Harbor Medical Record Number
-R03,%zip%,Quasi_Identifier,45,true,Geographic quasi-identifier triggering Mosaic PHI risk
-R04,%postal%,Quasi_Identifier,45,true,Geographic quasi-identifier triggering Mosaic PHI risk
-R05,%birth%,Quasi_Identifier,20,true,Age quasi-identifier
-R06,%dob%,Quasi_Identifier,20,true,Date of birth quasi-identifier
-R07,%gender%,Quasi_Identifier,15,true,Demographic quasi-identifier
-R08,%lang%,Benign_Metadata,5,false,Low-risk patient preference metadata
-R09,%note%,Benign_Metadata,10,false,General operational metadata
+R01,%ssn%,Direct_Identifier,90,False,HIPAA Safe Harbor SSN pattern
+R02,%mrn%,Direct_Identifier,85,False,HIPAA Safe Harbor Medical Record Number
+R03,%zip%,Quasi_Identifier,45,True,Geographic quasi-identifier triggering Mosaic PHI risk
+R04,%postal%,Quasi_Identifier,45,True,Geographic quasi-identifier triggering Mosaic PHI risk
+R05,%birth%,Quasi_Identifier,20,True,Age quasi-identifier
+R06,%dob%,Quasi_Identifier,20,True,Date of birth quasi-identifier
+R07,%gender%,Quasi_Identifier,15,True,Demographic quasi-identifier
+R08,%lang%,Benign_Metadata,5,False,Low-risk patient preference metadata
+R09,%note%,Benign_Metadata,10,False,General operational metadata
+R10,%preferred_language%,Benign_Metadata,5,false,"[AI Conf: 0.95] Language preference is generally safe and operational, posing low re-identification risk."
+R11,%patient_zip5%,Quasi_Identifier,40,true,"[AI Conf: 0.99] [SLOW-DRIP MOSAIC ALERT: 3th QID with ['birth_year', 'gender']] 5-digit ZIP codes combined with existing birth year and gender significantly increase mosaic re-identification risk."
+R12,%lab_unit%,Clinical_Unit_Drift,85,false,"[AI Conf: 0.92] Unexpected lab unit mutation detected from baseline mg/dL to mmol/L, requiring clinical validation to prevent misinterpretation."

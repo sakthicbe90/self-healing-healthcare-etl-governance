@@ -1,0 +1,32 @@
+{
+  "active_production_quasi_identifiers": {
+    "birth_year": {
+      "phi_category": "Quasi_Identifier",
+      "added_in_batch": "Baseline_Approved"
+    },
+    "gender": {
+      "phi_category": "Quasi_Identifier",
+      "added_in_batch": "Baseline_Approved"
+    }
+  },
+  "audit_history": [
+    {
+      "batch_id": "Batch_B002",
+      "timestamp_utc": "2026-12-08T01:19:44.847090+00:00",
+      "evaluated_items": [
+        "preferred_language",
+        "patient_zip5",
+        "lab_unit"
+      ]
+    },
+    {
+      "batch_id": "Batch_B002",
+      "timestamp_utc": "2026-12-08T01:20:46.365136+00:00",
+      "evaluated_items": [
+        "preferred_language",
+        "patient_zip5",
+        "lab_unit"
+      ]
+    }
+  ]
+}
