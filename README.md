@@ -72,6 +72,42 @@ Validated against a multi-anomaly synthetic healthcare lab batch (`raw_patient_l
 * **Authorship & AI Assistance:** The core research problem, hybrid risk-tiered governance model (selective auto-healing vs. human-in-the-loop quarantine), and Mosaic PHI risk-scoring concept were conceived by the author. Generative AI tools were used to assist in drafting and structuring the `dbt` SQL models, Jinja split-stream logic, and documentation; all generated code and validation benchmarks were reviewed, tested, and verified by the author.
 
 ---
+## 🧠 Neuro-Symbolic AI Agent Layer (`agents/drift_governance_agent.py`)
+
+To handle obfuscated vendor schemas and longitudinal privacy risks that static SQL regex rules cannot catch, the control plane pairs **Gemini Structured Outputs (Neuro)** with **deterministic dbt SQL guardrails (Symbolic)**:
+
+* **Zero-PHI Privacy-Safe Profiling:** Incoming columns are converted into structural format masks (`99999`, `AAAAA`) and low-cardinality vocabularies before calling Gemini—ensuring raw patient data never leaves the warehouse environment.
+* **Cross-Batch "Slow-Drip" Mosaic State Memory (`agents/cumulative_mosaic_state.json`):** Tracks quasi-identifiers longitudinally across separate batches (`birth_year` $\rightarrow$ `gender` $\rightarrow$ `patient_zip5`) and automatically triggers the $+40$ Mosaic penalty the moment a new column pushes the cumulative table count to $\ge 3$ quasi-identifiers.
+* **Fail-Closed HIPAA Resilience:** If the LLM returns low confidence ($< 0.80$) or experiences an API outage (`503`), the agent automatically fails closed (`risk_weight = 85`) into **TIER_2_QUARANTINE**.
+* **Automated Remediation & BI Stakeholder Briefs:** Drafts ready-to-review dbt SQL normalization patches (e.g., converting `mmol/L` glucose to `mg/dL` via `18.0182`) alongside plain-English impact briefs for downstream Power BI report owners.
+
+### 🚀 Quickstart: Running the AI Governance Agent
+
+1. **Clone the repository and install dependencies:**
+   ```bash
+   git clone https://github.com
+   cd self-healing-healthcare-etl-governance
+   pip install -r requirements.txt
+   ```
+
+2. **Set your Gemini API key** (get a free key from [Google AI Studio](https://google.com)):
+   ```bash
+   export GEMINI_API_KEY="your_gemini_api_key"
+   ```
+
+3. **Run the Neuro-Symbolic Drift Agent:**
+   ```bash
+   python agents/drift_governance_agent.py
+   ```
+   *This scans `sample data/raw_patient_labs_drifted.csv.txt`, updates `seeds/hipaa_policy_weights.csv` and `agents/cumulative_mosaic_state.json`, and outputs the SQL remediation patch + Power BI owner alert.*
+
+4. **Execute the deterministic dbt split-stream gate:**
+   ```bash
+   dbt seed && dbt run
+   ```
+   *dbt reads the AI-updated risk weights to auto-heal low-risk columns (`preferred_language`, $R = 7.0$) into Production while quarantining high-risk drift (`mmol/L`, $R = 74.0$ and `patient_zip5`, $R = 55.0$).*
+
+---
 
 ## 📂 Repository Structure
 
