@@ -48,6 +48,18 @@ $$R = 0.6 \times (W_{\text{regulatory}} + P_{\text{mosaic}}) + 0.4 \times S_{\te
 * **Configurable Guardrail Threshold ($\tau = 50.0$)**: Events with $R < 50.0$ execute **`TIER_1_AUTO_HEAL`**; events with $R \ge 50.0$ trigger **`TIER_2_QUARANTINE`**.
 
 ---
+## 🧠 Neuro-Symbolic AI Agent Layer (`agents/drift_governance_agent.py`)
+
+To handle obfuscated vendor schemas and longitudinal privacy risks that static SQL regex rules cannot catch, the control plane pairs **Gemini Structured Outputs (Neuro)** with **deterministic dbt SQL guardrails (Symbolic)**:
+
+* **Zero-PHI Privacy-Safe Profiling:** Before calling the LLM, incoming columns are profiled into structural format masks (`99999`, `AAAAA`) and low-cardinality vocabularies—ensuring raw patient values never leave the warehouse environment.
+* **Cross-Batch "Slow-Drip" Mosaic State Memory (`cumulative_mosaic_state.json`):** Vendors often trickle quasi-identifiers across separate monthly feeds (`birth_year` in Batch 1 $\rightarrow$ `gender` in Batch 2 $\rightarrow$ `patient_zip5` in Batch 3). The agent maintains stateful longitudinal memory of all active Production quasi-identifiers and automatically triggers the $+40$ Mosaic penalty the moment a new column pushes the cumulative table count to $\ge 3$ identifiers.
+* **Fail-Closed HIPAA Resilience:** If the LLM returns low classification confidence ($< 0.80$) or experiences an API outage (`503`), the agent automatically fails closed (`risk_weight = 85`) into **TIER_2_QUARANTINE**—ensuring AI availability never compromises HIPAA compliance.
+* **Automated Remediation & Power BI Stakeholder Briefs:** For every quarantined event, the agent generates a ready-to-review dbt SQL normalization patch (e.g., converting `mmol/L` glucose to `mg/dL` via `18.0182`) alongside a plain-English impact brief for downstream Power BI report owners.
+> **Architectural Boundary (Why the LLM Never Writes Directly to Production):**
+> The Python LLM agent (`drift_governance_agent.py`) operates strictly as a **semantic policy advisor**, never as an unchecked autonomous writer. It classifies obfuscated column names and unit mutations, updates `seeds/hipaa_policy_weights.csv` and `agents/cumulative_mosaic_state.json`, and drafts SQL patches for human review. Your **deterministic dbt SQL/Jinja models** remain the sole execution gate enforcing $R \ge 50.0$ before any data touches Production.
+
+---
 
 ## 📊 Prototype Validation & Benchmark Results
 
@@ -111,24 +123,15 @@ To handle obfuscated vendor schemas and longitudinal privacy risks that static S
 
 ## 📂 Repository Structure
 
-```text
-├── seeds/
-│   ├── baseline_schema_registry.csv      # Approved baseline schema & clinical unit contracts
-│   ├── hipaa_policy_weights.csv          # Wildcard PHI & Mosaic risk classification rules
-│   └── bi_lineage_map.csv                # Downstream Power BI KPI blast-radius registry
-├── models/
-│   ├── _sources.yml                      # BigQuery source definitions
-│   ├── stg_stage1_drift_detector.sql     # Stage 1: Schema & clinical unit drift detection
-│   ├── int_stage2_risk_scorer.sql        # Stage 2 & 4: Composite Mosaic PHI & lineage scoring
-│   ├── mart_prod_clinical_labs.sql       # Stage 3A: Zero-touch Jinja split-stream Production mart
-│   └── mart_quarantine_governance_log.sql # Stage 3B & 4: Quarantine audit & BI alert feed
-├── sample_data/
-│   ├── raw_patient_labs_baseline.csv     # Clean baseline batch (Batch B001)
-│   └── raw_patient_labs_drifted.csv      # Multi-anomaly drifted vendor batch (Batch B002)
-└── assets/
-    ├── architecture_diagram.png          # 4-Stage Active Metadata Control Plane diagram
-    ├── risk_score_lineage.png            # Stage 4 Power BI alert & clinical KPI monitor
-    └── risk_score_lineage.png               # End-to-end dbt lineage graph
+## 📂 Repository Structure
 
+```text
+├── agents/                      # LLM drift classifier & state memory
+├── seeds/                       # Baseline schema, policies, and lineage maps
+├── models/                      # dbt staging, staging-to-prod, and quarantine models
+├── sample data/                 # Baseline and drifted batch samples
+├── assets/                      # Architecture diagrams, Power BI views, and DAGs
+└── requirements.txt             # Python dependencies for the governance agent
+```
 ---
 
